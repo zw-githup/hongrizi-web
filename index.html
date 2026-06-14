@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红日子节能科技｜节能降碳，让每一度电都有价值</title>
+  <meta name="description" content="红日子节能科技位于长沙经济技术开发区，专注中央空调维保、热水系统维保、合同能源管理(EMC)、节能改造。">
+  <style>
+    :root {
+      --blue-950: #09213d;
+      --blue-900: #0b2d52;
+      --blue-800: #10466f;
+      --blue-700: #156a95;
+      --cyan-600: #0e95ad;
+      --green-600: #12a671;
+      --green-500: #24bd86;
+      --green-100: #e8f8f1;
+      --sky-100: #eaf7fb;
+      --ink: #162536;
+      --muted: #617080;
+      --line: #dce8ee;
+      --bg: #f6fafb;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(9, 33, 61, 0.12);
+      --radius: 8px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(220, 232, 238, 0.75);
+      backdrop-filter: blur(14px);
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 30px rgba(9, 33, 61, 0.08);
+    }
+
+    .nav {
+      max-width: var(--max);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-weight: 800;
+      background:
+        radial-gradient(circle at 70% 28%, rgba(255, 255, 255, 0.55) 0 14%, transparent 15%),
+        linear-gradient(135deg, #eb5f33 0%, #f19c2f 42%, var(--green-600) 43%, var(--cyan-600) 100%);
+      box-shadow: 0 10px 24px rgba(14, 149, 173, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.15;
+      color: var(--blue-950);
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #33475b;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--blue-900);
+      background: var(--sky-100);
+      outline: none;
+    }
+
+    .menu-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--blue-900);
+      cursor: pointer;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-button.is-open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-button.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.is-open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .hero {
+      min-height: 92vh;
+      padding: 132px 22px 68px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(110deg, rgba(9, 33, 61, 0.94) 0%, rgba(11, 45, 82, 0.88) 42%, rgba(12, 105, 128, 0.75) 100%),
+        radial-gradient(circle at 82% 22%, rgba(36, 189, 134, 0.38), transparent 28%),
+        linear-gradient(135deg, var(--blue-950), var(--cyan-600));
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(30deg, rgba(255, 255, 255, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.18) 87.5%, rgba(255, 255, 255, 0.18)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.18) 87.5%, rgba(255, 255, 255, 0.18)),
+        linear-gradient(30deg, rgba(255, 255, 255, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.18) 87.5%, rgba(255, 255, 255, 0.18)),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.18) 87.5%, rgba(255, 255, 255, 0.18));
+      background-position: 0 0, 0 0, 38px 66px, 38px 66px;
+      background-size: 76px 132px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: clamp(18px, 7vw, 110px);
+      bottom: 48px;
+      width: min(42vw, 480px);
+      aspect-ratio: 1;
+      opacity: 0.82;
+      background:
+        linear-gradient(90deg, transparent 47%, rgba(255, 255, 255, 0.34) 48% 52%, transparent 53%),
+        linear-gradient(0deg, transparent 47%, rgba(255, 255, 255, 0.28) 48% 52%, transparent 53%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 18px, transparent 18px 54px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(36, 189, 134, 0.15));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      transform: perspective(900px) rotateX(58deg) rotateZ(-24deg);
+      box-shadow: 0 45px 70px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.7fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #d7fbf0;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-500);
+      box-shadow: 0 0 0 5px rgba(36, 189, 134, 0.18);
+    }
+
+    .hero h1 {
+      margin: 24px 0 18px;
+      max-width: 760px;
+      font-size: clamp(40px, 7vw, 74px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 650px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(18px, 2.3vw, 24px);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--blue-950);
+      background: linear-gradient(135deg, #ffffff, #dff8ef);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-ghost {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-panel {
+      align-self: stretch;
+      min-height: 360px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      padding: 24px;
+      display: grid;
+      align-content: end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 24px 24px auto auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 210deg, #ffffff 0 18%, rgba(255, 255, 255, 0.18) 18% 100%);
+      opacity: 0.85;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 34px;
+      height: 210px;
+      background:
+        linear-gradient(180deg, transparent 0 78%, rgba(255, 255, 255, 0.18) 78% 80%, transparent 80%),
+        linear-gradient(90deg, transparent 0 13%, rgba(255, 255, 255, 0.18) 13% 14%, transparent 14% 42%, rgba(255, 255, 255, 0.18) 42% 43%, transparent 43% 72%, rgba(255, 255, 255, 0.18) 72% 73%, transparent 73%),
+        linear-gradient(135deg, transparent 0 20%, rgba(36, 189, 134, 0.55) 20% 30%, transparent 30% 45%, rgba(255, 255, 255, 0.46) 45% 54%, transparent 54% 68%, rgba(14, 149, 173, 0.58) 68% 78%, transparent 78%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .metric-stack {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 7px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+    }
+
+    main {
+      background: var(--bg);
+    }
+
+    section {
+      scroll-margin-top: 86px;
+    }
+
+    .section {
+      padding: 86px 22px;
+    }
+
+    .section.white {
+      background: var(--white);
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 730px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      margin: 0 0 9px;
+      color: var(--green-600);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .section h2 {
+      margin: 0;
+      color: var(--blue-950);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .section-desc {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-copy {
+      padding: 34px;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .about-copy p {
+      margin: 0 0 16px;
+      color: #34485c;
+      font-size: 17px;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fact-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .fact {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--sky-100), var(--green-100));
+      border: 1px solid var(--line);
+    }
+
+    .fact b {
+      display: block;
+      color: var(--blue-900);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .fact span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      min-height: 268px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(9, 33, 61, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(18, 166, 113, 0.35);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--blue-700), var(--green-600));
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 10px;
+      color: var(--blue-950);
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cert-band {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .cert {
+      position: relative;
+      padding: 30px;
+      min-height: 220px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: var(--white);
+      background: linear-gradient(135deg, var(--blue-900), var(--cyan-600));
+      box-shadow: var(--shadow);
+    }
+
+    .cert:nth-child(2) {
+      background: linear-gradient(135deg, #0d4a44, var(--green-600));
+    }
+
+    .cert::after {
+      content: "ISO";
+      position: absolute;
+      right: -8px;
+      bottom: -34px;
+      color: rgba(255, 255, 255, 0.12);
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .cert small {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cert h3 {
+      margin: 18px 0 10px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .cert p {
+      max-width: 470px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 1;
+    }
+
+    .case-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .case-highlight {
+      padding: 34px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(9, 33, 61, 0.95), rgba(16, 70, 111, 0.9)),
+        linear-gradient(90deg, var(--blue-950), var(--green-600));
+      box-shadow: var(--shadow);
+    }
+
+    .case-highlight .label {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(36, 189, 134, 0.18);
+      color: #cbf7e8;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .case-highlight h3 {
+      margin: 18px 0 18px;
+      font-size: 30px;
+      line-height: 1.22;
+    }
+
+    .saving {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .saving strong {
+      display: block;
+      font-size: clamp(42px, 6vw, 64px);
+      line-height: 1;
+    }
+
+    .saving span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .case-detail {
+      padding: 34px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(9, 33, 61, 0.06);
+    }
+
+    .case-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .case-list li {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .check {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--green-600);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .case-list strong {
+      display: block;
+      color: var(--blue-950);
+      font-size: 18px;
+    }
+
+    .case-list span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+    }
+
+    .contact-section {
+      color: var(--white);
+      background:
+        linear-gradient(120deg, rgba(9, 33, 61, 0.96), rgba(14, 149, 173, 0.82)),
+        linear-gradient(135deg, var(--blue-950), var(--green-600));
+    }
+
+    .contact-section .section-kicker,
+    .contact-section h2,
+    .contact-section .section-desc {
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .contact-item {
+      min-height: 156px;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .contact-item b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .contact-item span {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer {
+      padding: 22px;
+      color: rgba(255, 255, 255, 0.68);
+      background: #07182d;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-inner,
+      .about-grid,
+      .case-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        min-height: 280px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 66px;
+        padding: 0 16px;
+      }
+
+      .brand-text strong {
+        font-size: 16px;
+      }
+
+      .brand-text span {
+        display: none;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 66px;
+        left: 12px;
+        right: 12px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 112px 18px 48px;
+      }
+
+      .hero::after {
+        width: 420px;
+        right: -180px;
+        bottom: 18px;
+        opacity: 0.3;
+      }
+
+      .hero-inner {
+        gap: 30px;
+      }
+
+      .hero-panel {
+        min-height: 250px;
+        padding: 18px;
+      }
+
+      .section {
+        padding: 64px 18px;
+      }
+
+      .about-copy,
+      .case-highlight,
+      .case-detail {
+        padding: 24px;
+      }
+
+      .services-grid,
+      .cert-band,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .metric strong {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="红日子节能科技首页">
+        <span class="brand-mark">红</span>
+        <span class="brand-text">
+          <strong>红日子节能科技</strong>
+          <span>Hongrizi Energy Conservation</span>
+        </span>
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">公司简介</a>
+        <a href="#services">服务项目</a>
+        <a href="#certs">资质证书</a>
+        <a href="#case">典型客户</a>
+        <a href="#contact">联系我们</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="顶部Banner">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">长沙经济技术开发区节能服务企业</span>
+          <h1>节能降碳，让每一度电都有价值</h1>
+          <p class="hero-lead">红日子节能科技聚焦中央空调、热水系统与能源管理场景，为公共建筑、医疗机构和产业园区提供维保、托管与节能改造服务。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">查看服务项目</a>
+            <a class="btn btn-ghost" href="#contact">联系业务咨询</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="节能服务数据">
+          <div class="metric-stack">
+            <div class="metric">
+              <strong>EMC</strong>
+              <span>合同能源管理与节能收益闭环</span>
+            </div>
+            <div class="metric">
+              <strong>100万元</strong>
+              <span>临武县人民医院年省电费案例</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">公司简介</p>
+          <h2>以专业维保和系统节能，提升建筑能源使用效率</h2>
+          <p class="section-desc">红日子节能科技位于长沙经济技术开发区，围绕高能耗设备运行、能源费用控制和低碳运营目标，为客户提供持续、可量化的节能服务。</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>公司业务覆盖中央空调维保、热水系统维保、合同能源管理（EMC）和节能改造，重视设备运行可靠性、能效优化与长期运营成本管理。</p>
+            <p>在项目实施中，红日子节能科技从现场诊断、方案设计、工程实施到运行跟踪形成服务闭环，帮助客户降低能源浪费，稳定设备状态，提升管理透明度。</p>
+            <p>公司坚持以质量管理和环境管理为基础，把节能降碳目标落实到每一次巡检、每一项改造和每一组运行数据中。</p>
+          </div>
+          <div class="fact-grid reveal">
+            <div class="fact">
+              <b>长沙经开区</b>
+              <span>立足本地，服务湖南公共建筑与产业客户</span>
+            </div>
+            <div class="fact">
+              <b>四大业务</b>
+              <span>维保、托管、EMC、节能改造协同推进</span>
+            </div>
+            <div class="fact">
+              <b>双体系认证</b>
+              <span>ISO9001质量管理与ISO14001环境管理</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">服务项目</p>
+          <h2>围绕核心机电系统，提供从维护到节能改造的一体化服务</h2>
+          <p class="section-desc">针对不同客户的能耗结构与设备状态，提供可落地、可跟踪、可持续优化的服务组合。</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon">空</div>
+            <h3>中央空调维保</h3>
+            <p>开展主机、末端、水系统与控制系统巡检维护，保障制冷制热效率和运行稳定性。</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">热</div>
+            <h3>热水系统维保</h3>
+            <p>面向医院、宿舍、酒店等连续用水场景，提供热源、循环、管网与控制策略维护。</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">管</div>
+            <h3>合同能源管理（EMC）</h3>
+            <p>通过节能诊断、投资改造、运行管理与收益评估，帮助客户以节能收益驱动项目落地。</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon">改</div>
+            <h3>节能改造</h3>
+            <p>围绕高耗能设备、泵阀系统和智能控制进行系统优化，降低单位能耗与运维成本。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certs">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">资质证书</p>
+          <h2>以标准化体系支撑稳定服务质量</h2>
+          <p class="section-desc">质量管理与环境管理双体系认证，为项目实施、过程控制和持续改进提供规范依据。</p>
+        </div>
+        <div class="cert-band">
+          <article class="cert reveal">
+            <small>质量管理体系</small>
+            <h3>ISO9001</h3>
+            <p>以标准化流程管理服务交付，覆盖项目计划、现场执行、验收反馈与持续改进。</p>
+          </article>
+          <article class="cert reveal">
+            <small>环境管理体系</small>
+            <h3>ISO14001</h3>
+            <p>把环境责任纳入项目管理过程，服务节能降碳、绿色运营与可持续发展目标。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="case">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">典型客户</p>
+          <h2>用真实节能成效验证服务价值</h2>
+          <p class="section-desc">以医疗机构连续运行场景为代表，红日子节能科技帮助客户在保障使用体验的同时降低电费支出。</p>
+        </div>
+        <div class="case-wrap">
+          <article class="case-highlight reveal">
+            <span class="label">重点案例</span>
+            <h3>临武县人民医院</h3>
+            <p>围绕院区能源系统运行特点，开展节能服务与运维优化，兼顾设备稳定、能源费用控制和公共服务连续性。</p>
+            <div class="saving">
+              <strong data-count="100">100</strong>
+              <span>年省电费约100万元</span>
+            </div>
+          </article>
+          <div class="case-detail reveal">
+            <ul class="case-list">
+              <li>
+                <span class="check">✓</span>
+                <span>
+                  <strong>系统诊断</strong>
+                  <span>识别中央空调、热水与配套系统的能耗痛点，明确优化方向。</span>
+                </span>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <span>
+                  <strong>运行优化</strong>
+                  <span>通过设备维护、控制策略调整和精细化管理提升综合能效。</span>
+                </span>
+              </li>
+              <li>
+                <span class="check">✓</span>
+                <span>
+                  <strong>持续跟踪</strong>
+                  <span>关注节能结果和运行稳定性，让能源节约成为长期可见的管理成果。</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">联系我们</p>
+          <h2>欢迎咨询节能维保与改造服务</h2>
+          <p class="section-desc">如需中央空调维保、热水系统维保、合同能源管理（EMC）或节能改造方案，可与红日子节能科技联系洽谈。</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item reveal">
+            <b>公司名称</b>
+            <span>红日子节能科技</span>
+          </div>
+          <div class="contact-item reveal">
+            <b>所在区域</b>
+            <span>长沙经济技术开发区</span>
+          </div>
+          <div class="contact-item reveal">
+            <b>业务方向</b>
+            <span>中央空调维保、热水系统维保、EMC、节能改造</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 红日子节能科技｜节能降碳，让每一度电都有价值
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById("siteHeader");
+      var menuButton = document.getElementById("menuButton");
+      var navLinks = document.getElementById("navLinks");
+      var revealItems = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
+      function updateHeader() {
+        header.classList.toggle("is-scrolled", window.scrollY > 10);
+      }
+
+      function closeMenu() {
+        menuButton.classList.remove("is-open");
+        navLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+
+      menuButton.addEventListener("click", function () {
+        var isOpen = menuButton.classList.toggle("is-open");
+        navLinks.classList.toggle("is-open", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") {
+          closeMenu();
+        }
+      });
+
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+
+        revealItems.forEach(function (item) {
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach(function (item) {
+          item.classList.add("is-visible");
+        });
+      }
+    }());
+  </script>
+</body>
+</html>
